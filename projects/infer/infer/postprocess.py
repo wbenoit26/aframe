@@ -37,7 +37,7 @@ class Postprocessor:
 
         self.stream_outputs = StreamOutputs(
             inference_sampling_rate,
-            fduration,
+            0,  # fduration,
             integration_window_length,
             psd_length,
         )

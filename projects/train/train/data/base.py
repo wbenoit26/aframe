@@ -10,7 +10,7 @@ import lightning.pytorch as pl
 import torch
 from ml4gw.augmentations import SignalInverter, SignalReverser
 from ml4gw.dataloading import Hdf5TimeSeriesDataset
-from ml4gw.transforms import Whiten
+from ml4gw.transforms import MinimumPhaseWhiten
 from ml4gw.utils.slicing import unfold_windows
 from utils.preprocessing import PsdEstimator
 
@@ -456,7 +456,7 @@ class BaseAframeDataset(pl.LightningDataModule):
             fast=self.hparams.highpass is not None,
             average="median",
         )
-        self.whitener = Whiten(
+        self.whitener = MinimumPhaseWhiten(
             self.hparams.fduration,
             self.hparams.sample_rate,
             self.hparams.highpass,

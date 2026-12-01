@@ -3,6 +3,7 @@ from collections.abc import Callable
 import torch
 from ml4gw.transforms import (
     Decimator,
+    MinimumPhaseWhiten,
     SingleQTransform,
     SpectralDensity,
     Whiten,
@@ -234,7 +235,9 @@ class BatchWhitener(torch.nn.Module):
             fast=highpass is not None,
         )
         # Initialize whitening module
-        self.whitener = Whiten(fduration, sample_rate, highpass, lowpass)
+        self.whitener = MinimumPhaseWhiten(
+            fduration, sample_rate, highpass, lowpass
+        )
 
     def forward(self, x: Tensor) -> Tensor:
         """
